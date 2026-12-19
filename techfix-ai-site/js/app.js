@@ -262,19 +262,61 @@ document.getElementById('tracker-search-btn').addEventListener('click', () => {
 });
 
 // Booking Form Submission
+// Replace with your real 10-digit Indian mobile number (no + or spaces)
+const WHATSAPP_NUMBER = '919876543210';
+
 document.getElementById('booking-form').addEventListener('submit', e => {
   e.preventDefault();
+
   const ticketId = 'TF-' + (1001 + appData.leads.length);
+  const name = document.getElementById('lead-name').value.trim();
+  const phone = document.getElementById('lead-phone').value.trim();
+  const model = document.getElementById('lead-model').value.trim() || 'Not specified';
+  const service = document.getElementById('lead-service').value;
+  const area = document.getElementById('lead-area').value.trim() || 'Chennai';
+  const issue = document.getElementById('lead-issue').value.trim() || 'Not specified';
+
   const newLead = {
     id: ticketId,
-    name: document.getElementById('lead-name').value.trim(),
-    phone: document.getElementById('lead-phone').value.trim(),
-    model: document.getElementById('lead-model').value.trim(),
-    service: document.getElementById('lead-service').value,
-    area: document.getElementById('lead-area').value.trim(),
-    issue: document.getElementById('lead-issue').value.trim(),
+    name,
+    phone,
+    model,
+    service,
+    area,
+    issue,
     status: 'New',
     date: new Date().toISOString().slice(0, 10)
+  };
+
+  // 1. Save locally so Live Tracker still recognizes the Ticket ID
+  appData.leads.unshift(newLead);
+  saveData();
+
+  // 2. Build pre-filled WhatsApp message
+  const message = [
+    '*New Laptop Service Request*',
+    `Ticket ID: ${ticketId}`,
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Laptop Model: ${model}`,
+    `Service: ${service}`,
+    `Area: ${area}`,
+    `Issue: ${issue}`
+  ].join('\n');
+
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  // 3. Show confirmation on site
+  e.target.reset();
+  const msg = document.getElementById('booking-success');
+  msg.classList.remove('hidden');
+  msg.innerHTML = `Ticket <strong class="font-mono text-white">${ticketId}</strong> created! Opening WhatsApp... <a href="${waUrl}" target="_blank" rel="noopener" class="underline text-emerald-300 ml-1">Open manually</a>`;
+
+  // 4. Open WhatsApp (popup-safe fallback)
+  const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+  if (!popup) {
+    window.location.href = waUrl;
+  }
   };
   appData.leads.unshift(newLead);
   saveData();
