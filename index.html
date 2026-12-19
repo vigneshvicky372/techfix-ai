@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechFix AI — Next-Gen Laptop Service & Chip-Level Diagnostics</title>
+  <meta name="description" content="Sunday doorstep laptop repair, screen/fan/speaker replacements, and AI-powered diagnostics in Chennai." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#050811] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Ambient Futuristic Grid & Glow -->
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-grid-pattern opacity-40"></div>
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-cyan-500/10 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+  <div class="fixed bottom-0 right-0 w-[600px] h-[400px] bg-violet-600/10 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#050811]/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 p-[1.5px] shadow-[0_0_20px_rgba(34,211,238,0.35)]">
+          <div class="w-full h-full bg-[#070b17] rounded-[10px] flex items-center justify-center">
+            <span class="font-mono font-bold text-cyan-400 text-sm">TF</span>
+          </div>
+        </div>
+        <div>
+          <span id="nav-shop-name" class="font-extrabold tracking-tight text-lg text-white">TechFix AI</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">v2.0 Neural</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#ai-diagnostic" class="hover:text-cyan-300 transition">AI Diagnostic</a>
+        <a href="#services" class="hover:text-cyan-300 transition">Services</a>
+        <a href="#estimator" class="hover:text-cyan-300 transition">Smart Estimator</a>
+        <a href="#tracker" class="hover:text-cyan-300 transition">Live Tracker</a>
+        <a href="#book" class="hover:text-cyan-300 transition">Book Service</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="toggle-ai-chat-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/25 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          AI Assistant
+        </button>
+        <button id="open-admin-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition">
+          Admin Panel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Customer View -->
+  <main id="customer-view">
+
+    <!-- Hero Section -->
+    <section id="top" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-cyan-500/30 text-xs font-mono text-cyan-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hero-availability">Sunday Doorstep Service • Chennai</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+            Precision Laptop Repair Powered by
+            <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">AI Diagnostics</span>
+          </h1>
+
+          <p id="hero-tagline" class="text-slate-300 text-lg max-w-2xl leading-relaxed">
+            Fast doorstep screen, fan, speaker, RAM &amp; SSD replacements in Chennai. Run an instant AI fault check, estimate repair costs, and book your Sunday slot online.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#ai-diagnostic" class="px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.35)] transition">
+              Launch AI Diagnostic
+            </a>
+            <a href="#book" class="px-6 py-3 rounded-xl font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-white transition">
+              Book Sunday Slot
+            </a>
+            <a id="hero-whatsapp-link" href="#" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition">
+              WhatsApp Quick Chat
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <p class="text-2xl font-bold font-mono text-white">1.5+ Yr</p>
+              <p class="text-xs text-slate-400">Hands-On Experience</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold font-mono text-cyan-400">Sunday</p>
+              <p class="text-xs text-slate-400">Doorstep Slots Open</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold font-mono text-violet-400">AI Ready</p>
+              <p class="text-xs text-slate-400">Smart Triage &amp; Track</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Futuristic Live Diagnostic HUD Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 border border-cyan-500/30 shadow-[0_0_40px_rgba(6,182,212,0.12)] relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-[11px] text-cyan-300">NEURAL_TRIAGE_OS // ONLINE</span>
+            </div>
+
+            <div class="space-y-3 font-mono text-xs">
+              <div class="p-3 rounded-lg bg-black/40 border border-white/5 flex justify-between items-center">
+                <span class="text-slate-400">DISPLAY_PANEL</span>
+                <span class="text-emerald-400">READY [30-45 MIN]</span>
+              </div>
+              <div class="p-3 rounded-lg bg-black/40 border border-white/5 flex justify-between items-center">
+                <span class="text-slate-400">THERMAL_FAN_UNIT</span>
+                <span class="text-emerald-400">CLEAN / REPLACE</span>
+              </div>
+              <div class="p-3 rounded-lg bg-black/40 border border-white/5 flex justify-between items-center">
+                <span class="text-slate-400">AUDIO_SPEAKER_IO</span>
+                <span class="text-cyan-400">DIAGNOSTIC ACTIVE</span>
+              </div>
+              <div class="p-3 rounded-lg bg-black/40 border border-white/5 flex justify-between items-center">
+                <span class="text-slate-400">CHIP_LEVEL_LAB</span>
+                <span class="text-violet-400">EXPANDING (3-4 MO)</span>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-400 font-mono">SERVICE ZONE</p>
+                <p id="hud-service-area" class="text-sm font-semibold text-white">Chennai (Nerkundram, Villivakkam &amp; Nearby)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Diagnostic Scanner -->
+    <section id="ai-diagnostic" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+      <div class="max-w-3xl mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">// AI Feature 01</p>
+        <h2 class="text-3xl sm:text-4xl font-bold">Instant AI Symptom Diagnostic</h2>
+        <p class="text-slate-400 mt-2">Describe your laptop issue (in English or Tanglish) or pick a quick symptom. Our AI triage engine identifies the likely fault, estimated cost range, and urgency.</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" class="symptom-chip px-3 py-1.5 rounded-full text-xs bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/40 transition" data-symptom="Screen flickering or cracked display">Screen broken / flickering</button>
+          <button type="button" class="symptom-chip px-3 py-1.5 rounded-full text-xs bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/40 transition" data-symptom="Laptop overheating and fan making loud noise">Overheating / fan noise</button>
+          <button type="button" class="symptom-chip px-3 py-1.5 rounded-full text-xs bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/40 transition" data-symptom="Speaker crackling or no sound output">No sound / speaker crackle</button>
+          <button type="button" class="symptom-chip px-3 py-1.5 rounded-full text-xs bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/40 transition" data-symptom="Laptop is very slow booting Windows">Slow boot / lag</button>
+          <button type="button" class="symptom-chip px-3 py-1.5 rounded-full text-xs bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/40 transition" data-symptom="Dead motherboard not turning on no light">Dead / no power</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="ai-symptom-input" type="text" placeholder="e.g., My Lenovo screen is black with lines, or fan romba sound varudhu..." class="flex-1 bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          <button id="run-ai-scan-btn" class="px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-violet-500 hover:opacity-90 text-slate-950 transition whitespace-nowrap">
+            Analyze Fault
+          </button>
+        </div>
+
+        <!-- AI Scan Output -->
+        <div id="ai-scan-result" class="hidden mt-6 p-5 rounded-xl bg-black/50 border border-cyan-500/30">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs text-cyan-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              AI_DIAGNOSIS_REPORT
+            </span>
+            <span id="ai-confidence-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">92% Match</span>
+          </div>
+          <h3 id="ai-result-title" class="text-xl font-bold text-white mb-1"></h3>
+          <p id="ai-result-desc" class="text-sm text-slate-300 mb-4"></p>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm mb-4">
+            <div class="p-3 rounded-lg bg-white/5 border border-white/5">
+              <p class="text-[11px] text-slate-400 font-mono">EST. COST RANGE</p>
+              <p id="ai-result-price" class="font-semibold text-cyan-300 mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-lg bg-white/5 border border-white/5">
+              <p class="text-[11px] text-slate-400 font-mono">TIME REQUIRED</p>
+              <p id="ai-result-time" class="font-semibold text-white mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-lg bg-white/5 border border-white/5">
+              <p class="text-[11px] text-slate-400 font-mono">URGENCY</p>
+              <p id="ai-result-urgency" class="font-semibold text-amber-300 mt-0.5"></p>
+            </div>
+          </div>
+          <button id="prefill-booking-btn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 transition">
+            Auto-Fill Booking Form →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid (Editable from Admin) -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-violet-400 mb-2">// Hardware &amp; Software</p>
+          <h2 class="text-3xl sm:text-4xl font-bold">Repair Services &amp; Upgrades</h2>
+          <p class="text-slate-400 mt-2">Managed live via the Admin Panel. Update prices, badges, or add new services anytime.</p>
+        </div>
+      </div>
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Smart Price Estimator -->
+    <section id="estimator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">// AI Feature 02</p>
+          <h2 class="text-3xl font-bold">Smart Cost Estimator</h2>
+          <p class="text-slate-400 mt-2">Get a transparent ballpark estimate before booking your Sunday doorstep visit.</p>
+        </div>
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 border border-white/10">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">LAPTOP BRAND</label>
+              <select id="est-brand" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white">
+                <option value="1">HP / Dell / Lenovo (Standard)</option>
+                <option value="1.15">Asus / Acer / MSI (Gaming)</option>
+                <option value="1.5">Apple MacBook / Premium Ultrabook</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">REPAIR TYPE</label>
+              <select id="est-service" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white">
+                <option value="2800-5500">Screen Replacement</option>
+                <option value="900-1800">Cooling Fan / Thermal Paste</option>
+                <option value="800-1600">Speaker Replacement</option>
+                <option value="1800-4200">RAM / SSD Upgrade</option>
+                <option value="400-800">OS Install / Driver Fix</option>
+                <option value="1500-4000">Motherboard Diagnosis</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-5 p-4 rounded-xl bg-black/40 border border-cyan-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-mono text-slate-400">ESTIMATED RANGE (INR)</p>
+              <p id="est-output" class="text-2xl font-extrabold font-mono text-cyan-300 mt-0.5">₹2,800 – ₹5,500</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input id="est-doorstep" type="checkbox" checked class="rounded border-white/20 bg-black/50 text-cyan-500" />
+              Include Sunday Doorstep (+₹250)
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Ticket Tracker -->
+    <section id="tracker" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">// AI Feature 03</p>
+          <h2 class="text-2xl sm:text-3xl font-bold">Live Repair Status Tracker</h2>
+          <p class="text-slate-400 text-sm mt-1">Enter your phone number or Ticket ID (received after booking) to check your real-time service status.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 mt-5 max-w-xl">
+          <input id="tracker-query" type="text" placeholder="Enter Ticket ID (e.g., TF-1001) or Phone" class="flex-1 bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          <button id="tracker-search-btn" class="px-5 py-2.5 rounded-xl font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 transition text-sm">
+            Track Status
+          </button>
+        </div>
+        <div id="tracker-result" class="hidden mt-5 p-4 rounded-xl bg-black/40 border border-white/10 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- Booking / Lead Form -->
+    <section id="book" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">// Book a Slot</p>
+          <h2 class="text-3xl sm:text-4xl font-bold">Request Doorstep Service</h2>
+          <p class="text-slate-400 leading-relaxed">
+            Currently available on <strong class="text-white">Sundays</strong> for doorstep laptop servicing in Chennai. Submit your issue and get an instant Ticket ID.
+          </p>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-sm">
+            <p class="flex justify-between"><span class="text-slate-400">Phone / WhatsApp:</span> <span id="contact-phone" class="font-mono text-white">+91 98765 43210</span></p>
+            <p class="flex justify-between"><span class="text-slate-400">Service Area:</span> <span id="contact-area" class="text-white">Chennai</span></p>
+            <p class="flex justify-between"><span class="text-slate-400">Availability:</span> <span class="text-emerald-400">Sundays 9 AM – 8 PM</span></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="booking-form" class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">YOUR NAME *</label>
+                <input id="lead-name" required type="text" placeholder="Full Name" class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">PHONE / WHATSAPP *</label>
+                <input id="lead-phone" required type="tel" placeholder="10-digit mobile number" class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">LAPTOP MODEL</label>
+                <input id="lead-model" type="text" placeholder="e.g., HP Pavilion 15 / Lenovo LOQ" class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">SERVICE NEEDED *</label>
+                <select id="lead-service" required class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                  <option value="Screen Replacement">Screen Replacement</option>
+                  <option value="Fan / Overheating Service">Fan / Overheating Service</option>
+                  <option value="Speaker Replacement">Speaker Replacement</option>
+                  <option value="RAM / SSD Upgrade">RAM / SSD Upgrade</option>
+                  <option value="OS & Driver Troubleshooting">OS &amp; Driver Troubleshooting</option>
+                  <option value="Chip-Level Diagnosis">Chip-Level Diagnosis (Inquiry)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">AREA / ADDRESS IN CHENNAI</label>
+              <input id="lead-area" type="text" placeholder="e.g., Nerkundram, Anna Nagar, Villivakkam" class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">ISSUE DETAILS</label>
+              <textarea id="lead-issue" rows="3" placeholder="Briefly describe the issue..." class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 transition shadow-[0_0_20px_rgba(34,211,238,0.25)]">
+              Submit Service Request
+            </button>
+            <div id="booking-success" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-sm"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-500 font-mono">
+      <p>&copy; <span id="footer-year">2026</span> <span id="footer-shop-name">TechFix AI</span>. Built for fast deployment &amp; future shop growth.</p>
+    </footer>
+  </main>
+
+  <!-- Admin Panel Overlay / View -->
+  <div id="admin-view" class="hidden min-h-screen bg-[#04060d] p-4 sm:p-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            Admin Command Center
+            <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-violet-500/20 text-violet-300 border border-violet-500/40">EDITABLE</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">Manage customer leads, edit business details, update services, or export your data as JSON.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="export-data-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">Export Backup</button>
+          <button id="close-admin-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">← Back to Site</button>
+        </div>
+      </div>
+
+      <!-- Admin PIN Gate -->
+      <div id="admin-pin-gate" class="max-w-sm mx-auto mt-16 glass-card rounded-2xl p-6 border border-white/15 text-center">
+        <h3 class="text-lg font-bold mb-1">Admin Access</h3>
+        <p class="text-xs text-slate-400 mb-4">Default demo PIN is <span class="font-mono text-cyan-300">1234</span> (changeable inside settings).</p>
+        <input id="admin-pin-input" type="password" maxlength="8" placeholder="Enter PIN" class="w-full text-center tracking-widest font-mono bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-white mb-3 focus:outline-none focus:border-cyan-400" />
+        <button id="admin-pin-submit" class="w-full py-2.5 rounded-xl font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition text-sm">Unlock Panel</button>
+        <p id="admin-pin-error" class="text-xs text-rose-400 mt-2 hidden">Incorrect PIN. Try 1234.</p>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="admin-content" class="hidden space-y-6">
+        <div class="flex gap-2 border-b border-white/10 pb-3 overflow-x-auto">
+          <button class="admin-tab px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40" data-tab="leads">Leads &amp; Bookings</button>
+          <button class="admin-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10" data-tab="business">Business Details</button>
+          <button class="admin-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10" data-tab="services-mgr">Services Manager</button>
+        </div>
+
+        <!-- Tab: Leads -->
+        <div id="tab-leads" class="admin-panel-tab space-y-4">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="glass-card p-4 rounded-xl border border-white/10">
+              <p class="text-xs text-slate-400 font-mono">TOTAL LEADS</p>
+              <p id="stat-total-leads" class="text-2xl font-bold font-mono text-white mt-1">0</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-white/10">
+              <p class="text-xs text-slate-400 font-mono">NEW / PENDING</p>
+              <p id="stat-new-leads" class="text-2xl font-bold font-mono text-amber-400 mt-1">0</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-white/10">
+              <p class="text-xs text-slate-400 font-mono">COMPLETED</p>
+              <p id="stat-done-leads" class="text-2xl font-bold font-mono text-emerald-400 mt-1">0</p>
+            </div>
+          </div>
+          <div id="admin-leads-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tab: Business Details -->
+        <div id="tab-business" class="admin-panel-tab hidden">
+          <form id="admin-business-form" class="glass-card p-6 rounded-2xl border border-white/10 space-y-4 max-w-2xl">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1">SHOP NAME</label>
+                <input id="cfg-name" type="text" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1">PHONE / WHATSAPP</label>
+                <input id="cfg-phone" type="text" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">AVAILABILITY BADGE</label>
+              <input id="cfg-availability" type="text" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">SERVICE AREA</label>
+              <input id="cfg-area" type="text" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">HERO TAGLINE</label>
+              <textarea id="cfg-tagline" rows="2" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+            </div>
+            <div class="max-w-xs">
+              <label class="block text-xs font-mono text-slate-400 mb-1">ADMIN PIN</label>
+              <input id="cfg-pin" type="text" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm transition">Save Business Details</button>
+            <span id="cfg-saved-msg" class="ml-3 text-xs text-emerald-400 hidden">Saved!</span>
+          </form>
+        </div>
+
+        <!-- Tab: Services Manager -->
+        <div id="tab-services-mgr" class="admin-panel-tab hidden space-y-6">
+          <form id="add-service-form" class="glass-card p-5 rounded-2xl border border-white/10 grid sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">SERVICE TITLE</label>
+              <input id="svc-title" required type="text" placeholder="Battery Replacement" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">PRICE RANGE</label>
+              <input id="svc-price" required type="text" placeholder="₹1,800+" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">BADGE</label>
+              <input id="svc-badge" type="text" placeholder="Doorstep" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl font-semibold bg-violet-500 hover:bg-violet-400 text-white text-sm transition">+ Add Service</button>
+            <div class="sm:col-span-4">
+              <input id="svc-desc" required type="text" placeholder="Short description of the service..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+          </form>
+          <div id="admin-services-list" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Assistant Chat Widget -->
+  <div id="ai-chat-widget" class="hidden fixed bottom-5 right-5 z-50 w-[92vw] max-w-sm glass-card rounded-2xl border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.25)] overflow-hidden flex flex-col max-h-[500px]">
+    <div class="px-4 py-3 bg-[#090f21] border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span class="font-semibold text-sm text-white">TechFix AI Assistant</span>
+      </div>
+      <button id="close-ai-chat-btn" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+    </div>
+    <div id="ai-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto text-xs bg-[#050811]/90">
+      <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-slate-200">
+        Vanakkam! Ask me about laptop screen, fan, speaker, RAM/SSD upgrades, or Sunday doorstep booking in Chennai.
+      </div>
+    </div>
+    <form id="ai-chat-form" class="p-3 border-t border-white/10 bg-[#090f21] flex gap-2">
+      <input id="ai-chat-input" type="text" placeholder="Ask a question..." class="flex-1 bg-black/50 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+      <button type="submit" class="px-3 py-2 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">Send</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
