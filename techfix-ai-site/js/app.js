@@ -1,5 +1,11 @@
-// TechFix AI — Client-side State, AI Triage, Smart Estimator, Tracker & Admin Panel
+// TechFix AI — Client-side State, AI Triage, Smart Estimator, Tracker, Email Alert, WhatsApp & Admin Panel
 const STORAGE_KEY = 'techfix_ai_data_v1';
+
+// 1) உங்க WhatsApp நம்பர் (country code 91 + 10 digits, space/plus வேண்டாம்)
+const WHATSAPP_NUMBER = '919876543210';
+
+// 2) விருப்பப்பட்டா web3forms.com-ல free access key வாங்கி இங்க போடுங்க (இல்லனா '' அப்படியே விடுங்க)
+const WEB3FORMS_ACCESS_KEY = '';
 
 const DEFAULT_DATA = {
   config: {
@@ -94,7 +100,7 @@ function renderConfig() {
   document.getElementById('hud-service-area').textContent = c.area;
   document.getElementById('contact-phone').textContent = c.phone;
   document.getElementById('contact-area').textContent = c.area;
-  const digits = c.phone.replace(/\D/g, '');
+  const digits = (WHATSAPP_NUMBER || c.phone).replace(/\D/g, '');
   document.getElementById('hero-whatsapp-link').href = `https://wa.me/${digits}?text=${encodeURIComponent('Hi! I need a laptop service slot on Sunday.')}`;
 
   // Admin form values
@@ -261,11 +267,8 @@ document.getElementById('tracker-search-btn').addEventListener('click', () => {
   `;
 });
 
-// Booking Form Submission
-// Replace with your real 10-digit Indian mobile number (no + or spaces)
-const WHATSAPP_NUMBER = '919876543210';
-
-document.getElementById('booking-form').addEventListener('submit', e => {
+// Booking Form Submission (Save Local + Silent Email Alert + WhatsApp Redirect)
+document.getElementById('booking-form').addEventListener('submit', async e => {
   e.preventDefault();
 
   const ticketId = 'TF-' + (1001 + appData.leads.length);
@@ -288,11 +291,32 @@ document.getElementById('booking-form').addEventListener('submit', e => {
     date: new Date().toISOString().slice(0, 10)
   };
 
-  // 1. Save locally so Live Tracker still recognizes the Ticket ID
   appData.leads.unshift(newLead);
   saveData();
 
-  // 2. Build pre-filled WhatsApp message
+  // Silent automatic email backup (if Web3Forms key is configured)
+  if (WEB3FORMS_ACCESS_KEY) {
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Laptop Lead ${ticketId} — ${service}`,
+          ticket_id: ticketId,
+          name,
+          phone,
+          model,
+          service,
+          area,
+          issue
+        })
+      });
+    } catch {
+      // Ignore network errors so WhatsApp flow still works
+    }
+  }
+
   const message = [
     '*New Laptop Service Request*',
     `Ticket ID: ${ticketId}`,
@@ -304,26 +328,18 @@ document.getElementById('booking-form').addEventListener('submit', e => {
     `Issue: ${issue}`
   ].join('\n');
 
-  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const waNumber = (WHATSAPP_NUMBER || appData.config.phone).replace(/\D/g, '');
+  const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
 
-  // 3. Show confirmation on site
   e.target.reset();
   const msg = document.getElementById('booking-success');
   msg.classList.remove('hidden');
   msg.innerHTML = `Ticket <strong class="font-mono text-white">${ticketId}</strong> created! Opening WhatsApp... <a href="${waUrl}" target="_blank" rel="noopener" class="underline text-emerald-300 ml-1">Open manually</a>`;
 
-  // 4. Open WhatsApp (popup-safe fallback)
   const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
   if (!popup) {
     window.location.href = waUrl;
   }
-  };
-  appData.leads.unshift(newLead);
-  saveData();
-  e.target.reset();
-  const msg = document.getElementById('booking-success');
-  msg.classList.remove('hidden');
-  msg.innerHTML = `Booking confirmed! Your Ticket ID is <strong class="font-mono text-white">${ticketId}</strong>. You can track it anytime in the Live Tracker section.`;
 });
 
 // Admin Panel Logic
